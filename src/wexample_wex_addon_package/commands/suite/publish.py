@@ -39,37 +39,21 @@ def package__suite__publish(
     context.io.title("Suite publication status")
     app_workdir.manager_run_command(command=package__suite__status)
 
-    packages_with_changes: set[str] | None = None
     if not force:
-        packages_with_changes = {
-            p.get_package_name() for p in app_workdir.compute_packages_to_publish()
-        }
-        if not packages_with_changes:
+        initial_changes = app_workdir.compute_packages_to_publish()
+        if not initial_changes:
             context.io.log("No packages have changes. Nothing to publish.")
             return
+        context.io.log(
+            f"Packages with existing changes ({len(initial_changes)}) — "
+            "additional packages may publish due to version propagation:"
+        )
+        context.io.list([p.get_package_name() for p in initial_changes])
 
     if not ignore_dependencies:
         app_workdir.packages_validate_internal_dependencies_declarations()
 
     packages = app_workdir.get_ordered_packages()
-
-    if not force:
-        to_publish = [
-            p.get_package_name()
-            for p in packages
-            if p.get_package_name() in packages_with_changes
-        ]
-        to_skip = [
-            p.get_package_name()
-            for p in packages
-            if p.get_package_name() not in packages_with_changes
-        ]
-        if to_publish:
-            context.io.log(f"Packages to publish ({len(to_publish)}):")
-            context.io.list(to_publish)
-        if to_skip:
-            context.io.log(f"Packages with no changes, skipped ({len(to_skip)}):")
-            context.io.list(to_skip)
 
     context.io.log("Starting deployment...")
     context.io.indentation_up()
@@ -81,14 +65,6 @@ def package__suite__publish(
 
     for package in packages:
         progress.advance(label=f"Publishing {package.get_project_name()}", step=1)
-        has_changes = (
-            None if force else package.get_package_name() in packages_with_changes
-        )
-        package.release(force=force, interactive=not yes, has_changes=has_changes)
-
-    if packages_with_changes is not None:
-        for package in packages:
-            if package.get_package_name() not in packages_with_changes:
-                package.commit_propagated_dependency_updates()
+        package.release(force=force, interactive=not yes)
 
     progress.finish(label="All packages published successfully")
