@@ -1,6 +1,6 @@
 # wex_addon_package
 
-Version: 0.1.2
+Version: 0.1.3
 
 Package management addon for wex
 
@@ -80,7 +80,7 @@ Visit the [Wexample Suite documentation](https://docs.wexample.com) for the comp
 
 ## Dependencies
 
-- wexample-wex-addon-app: >=12.0.0
+- wexample-wex-addon-app: >=13.0.0
 
 ## Versioning & Compatibility Policy
 
