@@ -47,7 +47,7 @@ def package__suite__status(
         rows.append(
             [
                 package.get_package_name(),
-                package.get_project_version(),
+                package.get_setup_version(),
                 bump_colored,
                 status,
             ]
