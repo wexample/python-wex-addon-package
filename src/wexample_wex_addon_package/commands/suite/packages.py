@@ -30,7 +30,7 @@ def package__suite__packages(
     for package in app_workdir.get_ordered_packages():
         output[package.get_project_name()] = {
             "path": str(package.get_path()),
-            "version": package.get_project_version(),
+            "version": package.get_setup_version(),
         }
 
     return DictResponse(kernel=context.kernel, content=output)
