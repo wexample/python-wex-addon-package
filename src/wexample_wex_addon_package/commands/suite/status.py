@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from wexample_helpers.helpers.parallel import parallel_map
 from wexample_wex_addon_app.middleware.package_suite_middleware import (
     PackageSuiteMiddleware,
 )
@@ -13,6 +14,7 @@ from wexample_wex_core.decorator.command import command
 from wexample_wex_core.decorator.middleware import middleware
 
 if TYPE_CHECKING:
+    from wexample_wex_addon_app.workdir.repo_workdir import RepoWorkdir
     from wexample_wex_core.context.execution_context import ExecutionContext
 
 _BUMP_STYLE: dict[str, tuple[str, str]] = {
@@ -20,6 +22,24 @@ _BUMP_STYLE: dict[str, tuple[str, str]] = {
     "intermediate": ("minor", "@yellow{minor}"),
     "minor": ("patch", "@cyan{patch}"),
 }
+
+
+def _collect_row(package: RepoWorkdir) -> list[str]:
+    has_changes = package.has_changes_since_last_publication_tag()
+    if has_changes:
+        bump_type = package.classify_version_bump()
+        _, bump_colored = _BUMP_STYLE.get(bump_type, (bump_type, bump_type))
+        status = "@yellow{to publish}"
+    else:
+        bump_colored = "-"
+        status = "@green{up to date}"
+
+    return [
+        package.get_package_name(),
+        package.get_setup_version(),
+        bump_colored,
+        status,
+    ]
 
 
 @middleware(middleware=PackageSuiteMiddleware)
@@ -32,26 +52,7 @@ def package__suite__status(
     app_workdir: FrameworkPackageSuiteWorkdir,
 ) -> None:
     packages = app_workdir.get_ordered_packages()
-
-    rows = []
-    for package in packages:
-        has_changes = package.has_changes_since_last_publication_tag()
-        if has_changes:
-            bump_type = package.classify_version_bump()
-            _, bump_colored = _BUMP_STYLE.get(bump_type, (bump_type, bump_type))
-            status = f"@yellow{{to publish}}"
-        else:
-            bump_colored = "-"
-            status = "@green{up to date}"
-
-        rows.append(
-            [
-                package.get_package_name(),
-                package.get_setup_version(),
-                bump_colored,
-                status,
-            ]
-        )
+    rows = parallel_map(packages, _collect_row)
 
     context.io.table(
         data=rows,
