@@ -51,8 +51,11 @@ def package__suite__status(
     context: ExecutionContext,
     app_workdir: FrameworkPackageSuiteWorkdir,
 ) -> None:
+    print('A')
     packages = app_workdir.get_ordered_packages()
+    print('B')
     rows = parallel_map(packages, _collect_row)
+    print('C')
 
     context.io.table(
         data=rows,
