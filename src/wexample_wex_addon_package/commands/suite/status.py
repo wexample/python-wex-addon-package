@@ -24,24 +24,6 @@ _BUMP_STYLE: dict[str, tuple[str, str]] = {
 }
 
 
-def _collect_row(package: RepoWorkdir) -> list[str]:
-    has_changes = package.has_changes_since_last_publication_tag()
-    if has_changes:
-        bump_type = package.classify_version_bump()
-        _, bump_colored = _BUMP_STYLE.get(bump_type, (bump_type, bump_type))
-        status = "@yellow{to publish}"
-    else:
-        bump_colored = "-"
-        status = "@green{up to date}"
-
-    return [
-        package.get_package_name(),
-        package.get_setup_version(),
-        bump_colored,
-        status,
-    ]
-
-
 @middleware(middleware=PackageSuiteMiddleware)
 @command(
     type=COMMAND_TYPE_ADDON,
@@ -58,3 +40,21 @@ def package__suite__status(
         data=rows,
         headers=["Package", "Version", "Bump", "Status"],
     )
+
+
+def _collect_row(package: RepoWorkdir) -> list[str]:
+    has_changes = package.has_changes_since_last_publication_tag()
+    if has_changes:
+        bump_type = package.classify_version_bump()
+        _, bump_colored = _BUMP_STYLE.get(bump_type, (bump_type, bump_type))
+        status = "@yellow{to publish}"
+    else:
+        bump_colored = "-"
+        status = "@green{up to date}"
+
+    return [
+        package.get_package_name(),
+        package.get_setup_version(),
+        bump_colored,
+        status,
+    ]
