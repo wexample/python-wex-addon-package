@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from wexample_cli.decorator.command import command
+from wexample_cli.decorator.middleware import middleware
+from wexample_cli.decorator.option import option
 from wexample_wex_addon_app.middleware.suite_or_each_package_middleware import (
     SuiteOrEachPackageMiddleware,
 )
 from wexample_wex_addon_app.workdir.repo_workdir import RepoWorkdir
 from wexample_wex_core.const.globals import COMMAND_TYPE_ADDON
-from wexample_cli.decorator.command import command
-from wexample_cli.decorator.middleware import middleware
-from wexample_cli.decorator.option import option
 
 if TYPE_CHECKING:
     from wexample_cli.context.execution_context import ExecutionContext
