@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.middleware import middleware
+from wexample_cli.decorator.screenable import screenable
 from wexample_helpers.helpers.parallel import parallel_map
 from wexample_wex_addon_app.middleware.package_suite_middleware import (
     PackageSuiteMiddleware,
@@ -24,6 +25,7 @@ _BUMP_STYLE: dict[str, tuple[str, str]] = {
 }
 
 
+@screenable(interval=2.0)
 @middleware(middleware=PackageSuiteMiddleware)
 @command(
     type=COMMAND_TYPE_ADDON,
