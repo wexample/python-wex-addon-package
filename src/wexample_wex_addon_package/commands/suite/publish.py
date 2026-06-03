@@ -42,8 +42,7 @@ def package__suite__publish(
     if not force:
         initial_changes = app_workdir.compute_packages_to_publish()
         if not initial_changes:
-            context.io.log("No packages have changes. Nothing to publish.")
-            return
+            return "No packages have changes. Nothing to publish."
         context.io.log(
             f"Packages with existing changes ({len(initial_changes)}) — "
             "additional packages may publish due to version propagation:"

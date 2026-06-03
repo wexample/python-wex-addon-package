@@ -20,7 +20,15 @@ if TYPE_CHECKING:
 def package__info__show(
     context: ExecutionContext,
     app_workdir: ManagedWorkdir,
-) -> None:
-    context.io.log(f"addon : package")
-    context.io.log(f"app   : {app_workdir.get_path()}")
-    context.io.log("app_workdir injection via AppMiddleware : OK")
+):
+    from wexample_app.response.properties_response import PropertiesResponse
+
+    return PropertiesResponse(
+        kernel=context.kernel,
+        title="package info",
+        properties={
+            "addon": "package",
+            "app": str(app_workdir.get_path()),
+            "app_workdir injection via AppMiddleware": "OK",
+        },
+    )
