@@ -34,12 +34,15 @@ _BUMP_STYLE: dict[str, tuple[str, str]] = {
 def package__suite__status(
     context: ExecutionContext,
     app_workdir: FrameworkPackageSuiteWorkdir,
-) -> None:
+) -> TableResponse:
+    from wexample_app.response.table_response import TableResponse
+
     packages = app_workdir.get_ordered_packages()
     rows = parallel_map(packages, _collect_row)
 
-    context.io.table(
-        data=rows,
+    return TableResponse(
+        kernel=context.kernel,
+        content=rows,
         headers=["Package", "Version", "Bump", "Status"],
     )
 
