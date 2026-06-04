@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 def package__info__show(
     context: ExecutionContext,
     app_workdir: ManagedWorkdir,
-):
+) -> PropertiesResponse:
     from wexample_app.response.properties_response import PropertiesResponse
 
     return PropertiesResponse(

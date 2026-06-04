@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 def package__version__push(
     context: ExecutionContext,
     app_workdir: CodeBaseWorkdir,
-):
+) -> SuccessResponse:
     from wexample_app.response.success_response import SuccessResponse
     from wexample_helpers_git.const.common import GIT_BRANCH_MAIN
 
