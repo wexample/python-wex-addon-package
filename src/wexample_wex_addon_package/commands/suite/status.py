@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.middleware import middleware
 from wexample_cli.decorator.screenable import screenable
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_wex_addon_package.const.tags import DomainTag
 from wexample_helpers.helpers.parallel import parallel_map
 from wexample_wex_addon_app.middleware.package_suite_middleware import (
     PackageSuiteMiddleware,
@@ -30,6 +32,14 @@ _BUMP_STYLE: dict[str, tuple[str, str]] = {
 @command(
     type=COMMAND_TYPE_ADDON,
     description="Show the publication status of each package in the suite: whether it needs a bump and what version type.",
+    tags=[
+        DomainTag.PACKAGE,
+        EffectTag.READ_ONLY,
+        AudienceTag.AGENT_SAFE,
+        ScopeTag.LOCAL,
+        ScopeTag.PACKAGE,
+        ScopeTag.SUITE,
+    ],
 )
 def package__suite__status(
     context: ExecutionContext,

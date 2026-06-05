@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.middleware import middleware
 from wexample_cli.decorator.option import option
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_wex_addon_package.const.tags import DomainTag
 from wexample_wex_addon_app.middleware.package_suite_middleware import (
     PackageSuiteMiddleware,
 )
@@ -24,6 +26,15 @@ if TYPE_CHECKING:
 @command(
     type=COMMAND_TYPE_ADDON,
     description="Publish all packages in the suite to package manager (npm, PyPI, packagist, etc.).",
+    tags=[
+        DomainTag.PACKAGE,
+        EffectTag.SUBPROCESS_SPAWN,
+        EffectTag.WRITE,
+        AudienceTag.AGENT_SAFE,
+        ScopeTag.LOCAL,
+        ScopeTag.PACKAGE,
+        ScopeTag.SUITE,
+    ],
 )
 def package__suite__publish(
     context: ExecutionContext,

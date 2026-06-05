@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING
 from wexample_app.response.dict_response import DictResponse
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.middleware import middleware
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_wex_addon_package.const.tags import DomainTag
 from wexample_wex_addon_app.middleware.package_suite_middleware import (
     PackageSuiteMiddleware,
 )
@@ -21,6 +23,14 @@ if TYPE_CHECKING:
 @command(
     type=COMMAND_TYPE_ADDON,
     description="List all packages in the suite with their paths and versions.",
+    tags=[
+        DomainTag.PACKAGE,
+        EffectTag.READ_ONLY,
+        AudienceTag.AGENT_SAFE,
+        ScopeTag.LOCAL,
+        ScopeTag.PACKAGE,
+        ScopeTag.SUITE,
+    ],
 )
 def package__suite__packages(
     context: ExecutionContext,

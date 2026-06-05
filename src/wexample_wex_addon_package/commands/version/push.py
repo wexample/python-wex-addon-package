@@ -4,6 +4,8 @@ from typing import TYPE_CHECKING
 
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.middleware import middleware
+from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_wex_addon_package.const.tags import DomainTag
 from wexample_wex_addon_app.middleware.suite_or_each_package_middleware import (
     SuiteOrEachPackageMiddleware,
 )
@@ -18,6 +20,15 @@ if TYPE_CHECKING:
 @command(
     type=COMMAND_TYPE_ADDON,
     description="Commit and push changes for a package. Use --all-packages to apply to all packages in suite.",
+    tags=[
+        DomainTag.PACKAGE,
+        DomainTag.RELEASE,
+        EffectTag.WRITE,
+        AudienceTag.AGENT_SAFE,
+        ScopeTag.LOCAL,
+        ScopeTag.PACKAGE,
+        ScopeTag.REMOTE,
+    ],
 )
 def package__version__push(
     context: ExecutionContext,
