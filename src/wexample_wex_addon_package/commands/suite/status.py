@@ -54,7 +54,7 @@ def package__suite__status(
     return TableResponse(
         kernel=context.kernel,
         content=rows,
-        headers=["Package", "Version", "Bump", "Status"],
+        headers=["Package", "Version", "Bump", "Status", "Tests", "Coverage"],
     )
 
 
@@ -73,4 +73,21 @@ def _collect_row(package: RepoWorkdir) -> list[str]:
         package.get_setup_version(),
         bump_colored,
         status,
+        _format_tests(package),
+        _format_coverage(package),
     ]
+
+
+def _format_coverage(package: RepoWorkdir) -> str:
+    percent_value = package.get_config().search("test.coverage.last_report.percent")
+    if percent_value.is_none():
+        return "-"
+
+    percent = percent_value.get_float(type_check=False)
+    color = "green" if percent >= 80 else "yellow" if percent >= 50 else "red"
+    return f"@{color}{{{percent:.0f}%}}"
+
+
+def _format_tests(package: RepoWorkdir) -> str:
+    count = package.count_tests()
+    return str(count) if count else "-"
