@@ -23,6 +23,13 @@ if TYPE_CHECKING:
 @option(name="yes", type=bool, default=False, is_flag=True)
 @option(name="force", type=bool, default=False, is_flag=True)
 @option(name="ignore_dependencies", type=bool, default=False, is_flag=True)
+@option(
+    name="skip_test",
+    type=bool,
+    default=False,
+    is_flag=True,
+    description="Skip the suite-wide test phase before publishing.",
+)
 @middleware(middleware=PackageSuiteMiddleware)
 @command(
     type=COMMAND_TYPE_ADDON,
@@ -43,6 +50,7 @@ def package__suite__publish(
     yes: bool = False,
     force: bool = False,
     ignore_dependencies: bool = False,
+    skip_test: bool = False,
 ) -> None:
     from wexample_prompt.enums.terminal_color import TerminalColor
 
@@ -64,6 +72,13 @@ def package__suite__publish(
     if not ignore_dependencies:
         app_workdir.packages_validate_internal_dependencies_declarations()
 
+    # Run every package's tests before publishing anything: a failure here
+    # aborts with zero mutation, instead of leaving the suite half-published.
+    # Packages are then released with skip_test=True — they're already covered.
+    if not skip_test:
+        context.io.title("Suite test run")
+        app_workdir.test_run()
+
     packages = app_workdir.get_ordered_packages()
 
     context.io.log("Starting deployment...")
@@ -76,6 +91,6 @@ def package__suite__publish(
 
     for package in packages:
         progress.advance(label=f"Publishing {package.get_project_name()}", step=1)
-        package.release(force=force, interactive=not yes)
+        package.release(force=force, interactive=not yes, skip_test=True)
 
     progress.finish(label="All packages published successfully")
