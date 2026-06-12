@@ -79,11 +79,11 @@ def _collect_row(package: RepoWorkdir) -> list[str]:
 
 
 def _format_coverage(package: RepoWorkdir) -> str:
-    percent_value = package.get_config().search("test.coverage.last_report.percent")
-    if percent_value.is_none():
+    report = package.get_local_data_value("test", "coverage_last_report", {})
+    if not report:
         return "-"
 
-    percent = percent_value.get_float(type_check=False)
+    percent = float(report.get("percent", 0))
     color = "green" if percent >= 80 else "yellow" if percent >= 50 else "red"
     return f"@{color}{{{percent:.0f}%}}"
 
