@@ -60,8 +60,10 @@ def package__suite__publish(
         _collect_row,
     )
 
+    packages = app_workdir.get_ordered_packages()
+
     context.io.title("Suite publication status")
-    rows = parallel_map(app_workdir.get_ordered_packages(), _collect_row)
+    rows = parallel_map(packages, _collect_row)
     context.io.table(data=rows, headers=_STATUS_HEADERS)
 
     if not force:
@@ -83,8 +85,6 @@ def package__suite__publish(
     if not skip_test:
         context.io.title("Suite test run")
         app_workdir.test_run()
-
-    packages = app_workdir.get_ordered_packages()
 
     context.io.log("Starting deployment...")
     context.io.indentation_up()
