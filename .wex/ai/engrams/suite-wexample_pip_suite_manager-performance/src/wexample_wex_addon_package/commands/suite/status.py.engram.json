@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/commands/suite/status.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:49:38+00:00",
+  "last_rev": "58833178e8d57d11878f98c89f9431782a517ad1",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "flattened _BUMP_STYLE from dict[str,tuple] to dict[str,str], eliminating dead first-element payload and tuple unpacking on every _collect_row call",
+  "in_progress": null
+}

@@ -21,10 +21,10 @@ if TYPE_CHECKING:
     from wexample_cli.context.execution_context import ExecutionContext
     from wexample_wex_addon_app.workdir.repo_workdir import RepoWorkdir
 
-_BUMP_STYLE: dict[str, tuple[str, str]] = {
-    "major": ("major", "@red{major}"),
-    "intermediate": ("minor", "@yellow{minor}"),
-    "minor": ("patch", "@cyan{patch}"),
+_BUMP_STYLE: dict[str, str] = {
+    "major": "@red{major}",
+    "intermediate": "@yellow{minor}",
+    "minor": "@cyan{patch}",
 }
 
 
@@ -62,7 +62,7 @@ def _collect_row(package: RepoWorkdir) -> list[str]:
     has_changes = package.has_changes_since_last_publication_tag()
     if has_changes:
         bump_type = package.classify_version_bump()
-        _, bump_colored = _BUMP_STYLE.get(bump_type, (bump_type, bump_type))
+        bump_colored = _BUMP_STYLE.get(bump_type, bump_type)
         status = "@yellow{to publish}"
     else:
         bump_colored = "-"
