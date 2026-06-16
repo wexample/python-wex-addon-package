@@ -89,8 +89,9 @@ def package__suite__publish(
         color=TerminalColor.CYAN,
     ).get_handle()
 
+    interactive = not yes
     for package in packages:
         progress.advance(label=f"Publishing {package.get_project_name()}", step=1)
-        package.release(force=force, interactive=not yes, skip_test=True)
+        package.release(force=force, interactive=interactive, skip_test=True)
 
     progress.finish(label="All packages published successfully")
