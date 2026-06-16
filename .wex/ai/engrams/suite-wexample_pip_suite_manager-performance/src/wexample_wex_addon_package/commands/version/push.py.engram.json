@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/commands/version/push.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:51:50+00:00",
+  "last_rev": "6bf7a32b6219e2bf613e857e41d5157b29349e88",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "body is two git I/O calls (seconds each); lazy imports are the only candidate but savings are nanoseconds — no meaningful optimization possible",
+  "in_progress": null
+}
