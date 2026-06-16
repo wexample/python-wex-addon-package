@@ -2,10 +2,10 @@
   "engram_version": 1,
   "source_key": "src/wexample_wex_addon_package/commands/info/show.py",
   "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
-  "last_visited_at": "2026-06-16T08:46:25+00:00",
-  "last_rev": "4ac2c1a356739d6ba05f9a58d38a7a5bae8b7c02",
-  "last_decision": "edit",
+  "last_visited_at": "2026-06-16T18:48:41+00:00",
+  "last_rev": "173816dba7c7b882946fefa0cfd3bbdc7aa3d98d",
+  "last_decision": "skip",
   "kinds": [],
-  "notes": "hoisted PropertiesResponse import out of function body to module level, eliminating per-call sys.modules lookup",
+  "notes": "thin CLI command handler — no loops, no repeated lookups, no hot path; already uses TYPE_CHECKING guard and __future__ annotations",
   "in_progress": null
 }
