@@ -2,10 +2,10 @@
   "engram_version": 1,
   "source_key": "src/wexample_wex_addon_package/commands/suite/status.py",
   "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
-  "last_visited_at": "2026-06-16T08:49:38+00:00",
-  "last_rev": "58833178e8d57d11878f98c89f9431782a517ad1",
-  "last_decision": "edit",
+  "last_visited_at": "2026-06-16T18:52:05+00:00",
+  "last_rev": "836d0fcad7660fd2de8ba0dcb888d6afd0ace665",
+  "last_decision": "skip",
   "kinds": [],
-  "notes": "flattened _BUMP_STYLE from dict[str,tuple] to dict[str,str], eliminating dead first-element payload and tuple unpacking on every _collect_row call",
+  "notes": "already optimal: module-level constants, early-return in coverage helper, conditional branch skips classify_version_bump when no changes, parallel_map covers the real hot path",
   "in_progress": null
 }
