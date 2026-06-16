@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/package_addon_manager.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:53:15+00:00",
+  "last_rev": "a8eacca8c34291d5b339917b5c35e0cdbd62e8dd",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "single classmethod with deferred import; Python sys.modules cache already makes it O(1), no hot path to optimize",
+  "in_progress": null
+}
