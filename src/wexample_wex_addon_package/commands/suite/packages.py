@@ -37,11 +37,13 @@ def package__suite__packages(
     context: ExecutionContext,
     app_workdir: FrameworkPackageSuiteWorkdir,
 ) -> None:
-    output = {}
-    for package in app_workdir.get_ordered_packages():
-        output[package.get_project_name()] = {
-            "path": str(package.get_path()),
-            "version": package.get_setup_version(),
-        }
-
-    return DictResponse(kernel=context.kernel, content=output)
+    return DictResponse(
+        kernel=context.kernel,
+        content={
+            package.get_project_name(): {
+                "path": str(package.get_path()),
+                "version": package.get_setup_version(),
+            }
+            for package in app_workdir.get_ordered_packages()
+        },
+    )

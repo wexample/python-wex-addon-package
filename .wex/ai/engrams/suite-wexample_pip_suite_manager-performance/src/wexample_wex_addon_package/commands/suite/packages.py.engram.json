@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/commands/suite/packages.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:47:03+00:00",
+  "last_rev": "1d3823c5eb76b6b06d799a11902a160a3e4f4f7d",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "replaced intermediate output dict + for-loop with a dict comprehension inlined into DictResponse constructor",
+  "in_progress": null
+}
