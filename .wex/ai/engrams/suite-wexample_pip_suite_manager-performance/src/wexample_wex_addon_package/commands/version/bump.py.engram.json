@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/commands/version/bump.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:50:09+00:00",
+  "last_rev": "2b5cd2c799b123ba24bb7b421810df56bb093504",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "thin CLI handler — single call site, no loops, no redundant lookups, both branches consume package_name; nothing to hoist or eliminate",
+  "in_progress": null
+}
