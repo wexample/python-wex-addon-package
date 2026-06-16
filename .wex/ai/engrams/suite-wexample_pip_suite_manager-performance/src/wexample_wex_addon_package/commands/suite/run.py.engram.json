@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/commands/suite/run.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:48:18+00:00",
+  "last_rev": "5bd419d6cacdf4ca4508425e793a65acec999465",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "thin one-call dispatcher — no loops, no repeated lookups, deferred import is intentional lazy-load; nothing to micro-optimize",
+  "in_progress": null
+}
