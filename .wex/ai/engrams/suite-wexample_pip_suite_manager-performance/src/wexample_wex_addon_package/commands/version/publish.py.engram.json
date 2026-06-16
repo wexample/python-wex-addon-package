@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/commands/version/publish.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:50:40+00:00",
+  "last_rev": "35d02c9798d1166e828b7b211dd7207638efbf03",
+  "last_decision": "skip",
+  "kinds": [],
+  "notes": "thin command registration wrapper; single-line delegation body, no hot path, no invariants to hoist",
+  "in_progress": null
+}
