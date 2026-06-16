@@ -52,12 +52,17 @@ def package__suite__publish(
     ignore_dependencies: bool = False,
     skip_test: bool = False,
 ) -> None:
+    from wexample_helpers.helpers.parallel import parallel_map
     from wexample_prompt.enums.terminal_color import TerminalColor
 
-    from wexample_wex_addon_package.commands.suite.status import package__suite__status
+    from wexample_wex_addon_package.commands.suite.status import (
+        _STATUS_HEADERS,
+        _collect_row,
+    )
 
     context.io.title("Suite publication status")
-    app_workdir.manager_run_command(command=package__suite__status)
+    rows = parallel_map(app_workdir.get_ordered_packages(), _collect_row)
+    context.io.table(data=rows, headers=_STATUS_HEADERS)
 
     if not force:
         initial_changes = app_workdir.compute_packages_to_publish()

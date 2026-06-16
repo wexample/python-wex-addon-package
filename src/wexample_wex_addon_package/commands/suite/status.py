@@ -21,6 +21,8 @@ if TYPE_CHECKING:
     from wexample_cli.context.execution_context import ExecutionContext
     from wexample_wex_addon_app.workdir.repo_workdir import RepoWorkdir
 
+_STATUS_HEADERS: list[str] = ["Package", "Version", "Bump", "Status", "Tests", "Coverage"]
+
 _BUMP_STYLE: dict[str, str] = {
     "major": "@red{major}",
     "intermediate": "@yellow{minor}",
@@ -54,7 +56,7 @@ def package__suite__status(
     return TableResponse(
         kernel=context.kernel,
         content=rows,
-        headers=["Package", "Version", "Bump", "Status", "Tests", "Coverage"],
+        headers=_STATUS_HEADERS,
     )
 
 
