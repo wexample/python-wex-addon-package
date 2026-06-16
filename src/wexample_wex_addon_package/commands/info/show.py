@@ -9,6 +9,8 @@ from wexample_wex_addon_app.middleware.app_middleware import AppMiddleware
 from wexample_wex_addon_app.workdir.managed_workdir import ManagedWorkdir
 from wexample_wex_core.const.globals import COMMAND_TYPE_ADDON
 
+from wexample_app.response.properties_response import PropertiesResponse
+
 from wexample_wex_addon_package.const.tags import DomainTag
 
 if TYPE_CHECKING:
@@ -32,8 +34,6 @@ def package__info__show(
     context: ExecutionContext,
     app_workdir: ManagedWorkdir,
 ) -> PropertiesResponse:
-    from wexample_app.response.properties_response import PropertiesResponse
-
     return PropertiesResponse(
         kernel=context.kernel,
         title="package info",

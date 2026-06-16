@@ -1,0 +1,11 @@
+{
+  "engram_version": 1,
+  "source_key": "src/wexample_wex_addon_package/commands/info/show.py",
+  "cache_nonce": "1c2800147ebc4367950bb7b61bd21d00",
+  "last_visited_at": "2026-06-16T08:46:25+00:00",
+  "last_rev": "4ac2c1a356739d6ba05f9a58d38a7a5bae8b7c02",
+  "last_decision": "edit",
+  "kinds": [],
+  "notes": "hoisted PropertiesResponse import out of function body to module level, eliminating per-call sys.modules lookup",
+  "in_progress": null
+}
