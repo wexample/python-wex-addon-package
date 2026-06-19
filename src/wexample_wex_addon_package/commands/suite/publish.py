@@ -52,7 +52,7 @@ def package__suite__publish(
     ignore_dependencies: bool = False,
     skip_test: bool = False,
 ) -> None:
-    from wexample_helpers.helpers.parallel import parallel_map
+    from wexample_helpers.helper.parallel import parallel_map
     from wexample_prompt.enums.terminal_color import TerminalColor
 
     from wexample_wex_addon_package.commands.suite.status import (

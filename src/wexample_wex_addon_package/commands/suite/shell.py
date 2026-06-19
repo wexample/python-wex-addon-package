@@ -44,6 +44,6 @@ def package__suite__shell(
     command: str,
     app_workdir: FrameworkPackageSuiteWorkdir,
 ) -> None:
-    from wexample_helpers.helpers.shell import shell_split_cmd
+    from wexample_helpers.helper.shell import shell_split_cmd
 
     app_workdir.packages_execute_shell(cmd=shell_split_cmd(command))

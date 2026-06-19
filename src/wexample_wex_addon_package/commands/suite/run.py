@@ -61,7 +61,7 @@ def package__suite__run(
     arguments: str = None,
     continue_on_error: bool = False,
 ) -> None:
-    from wexample_helpers.helpers.shell import shell_split_cmd
+    from wexample_helpers.helper.shell import shell_split_cmd
 
     app_workdir.packages_execute_manager(
         command=command,
