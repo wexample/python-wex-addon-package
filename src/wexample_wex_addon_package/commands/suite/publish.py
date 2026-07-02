@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from wexample_cli.const.tags import AudienceTag, EffectTag, ScopeTag
+from wexample_cli.decorator.as_sudo import as_sudo
 from wexample_cli.decorator.command import command
 from wexample_cli.decorator.middleware import middleware
 from wexample_cli.decorator.option import option
@@ -30,6 +31,10 @@ if TYPE_CHECKING:
     is_flag=True,
     description="Skip the suite-wide test phase before publishing.",
 )
+# Elevate upfront like app::release/publish: per-package steps (rectify,
+# own/this…) run in TTY-detached subprocesses where sudo cannot prompt, so
+# the whole pipeline must inherit root from the top-level process.
+@as_sudo()
 @middleware(middleware=PackageSuiteMiddleware)
 @command(
     type=COMMAND_TYPE_ADDON,
