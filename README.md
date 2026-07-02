@@ -1,6 +1,6 @@
 # wex_addon_package
 
-Version: 7.6.0
+Version: 7.6.1
 
 Package management addon for wex
 
